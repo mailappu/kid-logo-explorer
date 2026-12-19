@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "learnairlinelogos",
+    "name": "Find The Airline",
     "slug": "p4e30269be8cd42448e17798b41f036fd",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "p4e30269be8cd42448e17798b41f036fd",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -24,7 +28,22 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Lets your child answer a quiz question by saying the airline's name out loud.",
+          "speechRecognitionPermission": "Turns the airline name your child says into a quiz answer."
+        }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+          "iosAppId": "ca-app-pub-3940256099942544~1458002511",
+          "delayAppMeasurementInit": true
+        }
+      ]
     ],
     "android": {
       "package": "app.p4e30269be8cd42448e17798b41f036fd"

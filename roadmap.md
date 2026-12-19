@@ -5,7 +5,9 @@
 
 # Android app
 - [x] Upgrade the project so the Android app can be added.
-- [ ] Add the Android app in this project (next message after the upgrade).
-- [ ] Bottom banner ad in the Android app — waits on the AdMob App ID and banner ad unit ID (test IDs until then).
+- [x] Add the Android app in this project (Learn, Quiz, disclaimer, shared logo list).
+- [x] Hide the "Created by | Assisted by" line in the Android app.
+- [x] Centre "Find The Airline" and "Learn airline logos the fun way!" on the app's first screen.
+- [x] Bottom banner ad space on every screen, set up for a children's app, showing Google's test ads.
+- [ ] Real ads in the banner — waits on the AdMob App ID and banner ad unit ID.
 - [ ] Paid ad-free version — waits on the Google Play product ID.
-- [ ] Hide the "Created by | Assisted by" line in the Android app.

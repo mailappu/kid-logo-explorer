@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as LearnRouteImport } from './routes/learn'
 import { Route as MigrateLogosRouteImport } from './routes/migrate-logos'
 import { Route as QuizRouteImport } from './routes/quiz'
+import { Route as ApiPublicLogosRouteImport } from './routes/api/public/logos'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +36,32 @@ const QuizRoute = QuizRouteImport.update({
   path: '/quiz',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicLogosRoute = ApiPublicLogosRouteImport.update({
+  id: '/api/public/logos',
+  path: '/api/public/logos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/learn': typeof LearnRoute
   '/migrate-logos': typeof MigrateLogosRoute
   '/quiz': typeof QuizRoute
+  '/api/public/logos': typeof ApiPublicLogosRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/learn': typeof LearnRoute
   '/migrate-logos': typeof MigrateLogosRoute
   '/quiz': typeof QuizRoute
+  '/api/public/logos': typeof ApiPublicLogosRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +69,34 @@ export interface FileRoutesById {
   '/learn': typeof LearnRoute
   '/migrate-logos': typeof MigrateLogosRoute
   '/quiz': typeof QuizRoute
+  '/api/public/logos': typeof ApiPublicLogosRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/learn' | '/migrate-logos' | '/quiz'
+  fullPaths:
+    | '/'
+    | '/learn'
+    | '/migrate-logos'
+    | '/quiz'
+    | '/api/public/logos'
+    | '/api/public/version'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/learn' | '/migrate-logos' | '/quiz'
-  id: '__root__' | '/' | '/learn' | '/migrate-logos' | '/quiz'
+  to:
+    | '/'
+    | '/learn'
+    | '/migrate-logos'
+    | '/quiz'
+    | '/api/public/logos'
+    | '/api/public/version'
+  id:
+    | '__root__'
+    | '/'
+    | '/learn'
+    | '/migrate-logos'
+    | '/quiz'
+    | '/api/public/logos'
+    | '/api/public/version'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +104,8 @@ export interface RootRouteChildren {
   LearnRoute: typeof LearnRoute
   MigrateLogosRoute: typeof MigrateLogosRoute
   QuizRoute: typeof QuizRoute
+  ApiPublicLogosRoute: typeof ApiPublicLogosRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +138,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QuizRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/logos': {
+      id: '/api/public/logos'
+      path: '/api/public/logos'
+      fullPath: '/api/public/logos'
+      preLoaderRoute: typeof ApiPublicLogosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +160,8 @@ const rootRouteChildren: RootRouteChildren = {
   LearnRoute: LearnRoute,
   MigrateLogosRoute: MigrateLogosRoute,
   QuizRoute: QuizRoute,
+  ApiPublicLogosRoute: ApiPublicLogosRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

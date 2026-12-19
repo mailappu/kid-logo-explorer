@@ -1,14 +1,95 @@
-import { View } from "react-native";
+import { Link, useRouter } from "expo-router";
+import { Pressable, ScrollView, View } from "react-native";
+import Animated from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { BigButton } from "@/components/app/BigButton";
+import { LogoPlate } from "@/components/app/LogoPlate";
 import { Text } from "@/components/ui/Text";
+import { tick } from "@/lib/haptics";
+import { readable } from "@/lib/layout";
+import { useLogos } from "@/lib/logos";
+import { useEntrance } from "@/lib/motion";
+import { logoOfTheDay } from "@/lib/quiz";
+import { space } from "@/lib/theme";
 
 export default function HomeScreen() {
+  const insets = useSafeAreaInsets();
+  const router = useRouter();
+  const enter = useEntrance("home");
+  const { logos, status, retry } = useLogos();
+  const today = logoOfTheDay(logos);
+  const failed = status === "error" || status === "unavailable";
+
   return (
-    <View className="flex-1 items-center justify-center bg-background p-6">
-      <Text variant="title" className="mb-3 text-center">
-        Your app will live here
-      </Text>
-      <Text className="text-center text-muted-foreground">Ask Lovable to build it</Text>
-    </View>
+    <ScrollView
+      className="flex-1 bg-background"
+      contentContainerStyle={[
+        readable,
+        { flexGrow: 1, paddingTop: insets.top + space.group, paddingHorizontal: space.margin, paddingBottom: space.inset },
+      ]}
+    >
+      <Animated.View entering={enter(0)}>
+        <Text accessibilityRole="header" className="text-center font-display text-[44px] leading-[52px] text-primary">
+          Find The Airline
+        </Text>
+        <Text className="text-center font-strong text-[20px] leading-[26px] text-foreground">Learn airline logos the fun way!</Text>
+      </Animated.View>
+
+      <Animated.View entering={enter(1)} style={{ marginTop: space.group }}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Today's airline. Learn it."
+          disabled={!today}
+          className="active:opacity-90"
+          onPress={() => {
+            if (!today) return;
+            tick();
+            router.push({ pathname: "/learn", params: { first: today.id } });
+          }}
+        >
+          <LogoPlate logo={failed ? undefined : today} height={260} label="Today's airline logo" />
+        </Pressable>
+        <Text className="mt-item text-center font-strong text-[17px] leading-[24px] text-muted-foreground">
+          {failed
+            ? status === "unavailable"
+              ? "Logos can't be reached in this preview."
+              : "Couldn't load the logos. Check the internet."
+            : "Today's airline. Do you know it?"}
+        </Text>
+        {status === "error" ? (
+          <BigButton label="Try again" tone="quiet" icon="arrow.clockwise" onPress={retry} className="mt-item" />
+        ) : null}
+      </Animated.View>
+
+      <View className="flex-1" style={{ minHeight: space.group }} />
+
+      <Animated.View entering={enter(2)} style={{ gap: space.item }}>
+        <BigButton
+          label="Learn Mode"
+          icon="graduationcap.fill"
+          size="large"
+          onPress={() => {
+            tick();
+            router.push("/learn");
+          }}
+        />
+        <BigButton
+          label="Quiz Mode"
+          icon="trophy.fill"
+          tone="accent"
+          size="large"
+          onPress={() => {
+            tick();
+            router.push("/quiz");
+          }}
+        />
+        <Link href="/disclaimer" asChild>
+          <Pressable accessibilityRole="link" className="min-h-[44px] items-center justify-center self-center px-inset active:opacity-60">
+            <Text className="font-strong text-[15px] leading-[20px] text-muted-foreground underline">Disclaimer</Text>
+          </Pressable>
+        </Link>
+      </Animated.View>
+    </ScrollView>
   );
 }
