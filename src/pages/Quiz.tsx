@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { LogoImage } from "@/components/LogoImage";
 import { ArrowLeft, Mic, MicOff, Volume2, VolumeX } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -13,7 +14,6 @@ import {
 } from "@/hooks/useSpeechRecognition";
 import {
   fuzzyMatchOption,
-  getLogoUrl,
   getRandomItem,
   pickQuizQuestion,
   type QuizQuestion,
@@ -42,7 +42,7 @@ const WRONG_TEXT = ["Wrong", "Nope", "No No"];
 const Quiz = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
-  const { logoItems, isLoading } = useLogoItems({ category: "airline" });
+  const { logoItems, isLoading, error, refetch } = useLogoItems({ category: "airline" });
 
   const [currentQuestion, setCurrentQuestion] = useState<QuizQuestion | null>(null);
   const [recentlyUsed, setRecentlyUsed] = useState<string[]>([]);
@@ -158,6 +158,19 @@ const Quiz = () => {
     return "bg-gradient-primary hover:opacity-90";
   };
 
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gradient-background flex items-center justify-center p-6">
+        <Card className="p-8 text-center space-y-4">
+          <h2 className="text-2xl font-bold">Couldn’t load logos</h2>
+          <p>Please check your connection and try again.</p>
+          <Button type="button" onClick={() => void refetch()}>Try again</Button>
+          <Button type="button" onClick={() => navigate("/")} variant="outline">Go Home</Button>
+        </Card>
+      </div>
+    );
+  }
+
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gradient-background flex items-center justify-center">
@@ -221,19 +234,7 @@ const Quiz = () => {
         <Card className="w-full p-4 md:p-8 shadow-2xl animate-scale-up">
           {/* Logo */}
           <div className="bg-white rounded-3xl p-6 md:p-12 mb-6 md:mb-8 shadow-inner flex items-center justify-center min-h-[200px] md:min-h-[300px]">
-            <img
-              key={currentQuestion.logo.id}
-              src={getLogoUrl(currentQuestion.logo)}
-              alt={currentQuestion.logo.name}
-              className="max-w-full max-h-48 md:max-h-64 object-contain"
-              loading="eager"
-              decoding="sync"
-              fetchPriority="high"
-              onError={(e) => {
-                console.error("Image failed to load:", getLogoUrl(currentQuestion.logo));
-                e.currentTarget.src = "/placeholder.svg";
-              }}
-            />
+            <LogoImage logo={currentQuestion.logo} className="max-w-full max-h-48 md:max-h-64 object-contain" />
           </div>
 
           <h2 className="text-2xl md:text-3xl font-bold text-center mb-4 md:mb-6 text-primary">

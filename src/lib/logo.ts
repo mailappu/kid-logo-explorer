@@ -1,7 +1,10 @@
 import type { LogoItem } from "@/types/logo";
 
-export const getLogoUrl = (item: Pick<LogoItem, "logo_image_url" | "updated_at">) =>
-  `${item.logo_image_url}?v=${encodeURIComponent(item.updated_at)}`;
+export const getLogoUrl = (item: Pick<LogoItem, "logo_image_url" | "updated_at">) => {
+  const url = new URL(item.logo_image_url, window.location.origin);
+  url.searchParams.set("v", item.updated_at);
+  return url.toString();
+};
 
 export const getRandomItem = <T,>(array: readonly T[]): T =>
   array[Math.floor(Math.random() * array.length)];

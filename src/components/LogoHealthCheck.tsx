@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2, CheckCircle, XCircle, AlertCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { getLogoUrl } from "@/lib/logo";
 
 interface LogoStatus {
   name: string;
@@ -20,12 +21,16 @@ export const LogoHealthCheck = () => {
   const checkImageLoad = (url: string): Promise<boolean> => {
     return new Promise((resolve) => {
       const img = new Image();
-      img.onload = () => resolve(true);
-      img.onerror = () => resolve(false);
+      const finish = (healthy: boolean) => {
+        clearTimeout(timeout);
+        img.onload = null;
+        img.onerror = null;
+        resolve(healthy);
+      };
+      const timeout = setTimeout(() => finish(false), 15000);
+      img.onload = () => finish(img.naturalWidth > 0);
+      img.onerror = () => finish(false);
       img.src = url;
-      
-      // Timeout after 10 seconds
-      setTimeout(() => resolve(false), 10000);
     });
   };
 
@@ -37,7 +42,7 @@ export const LogoHealthCheck = () => {
       // Fetch all logos from database
       const { data: logos, error } = await supabase
         .from('logo_items')
-        .select('name, logo_image_url')
+        .select('name, logo_image_url, updated_at')
         .eq('is_active', true)
         .order('name');
 
@@ -62,7 +67,7 @@ export const LogoHealthCheck = () => {
 
       // Check each logo
       const checkPromises = logos.map(async (logo, index) => {
-        const isValid = await checkImageLoad(logo.logo_image_url);
+        const isValid = await checkImageLoad(getLogoUrl(logo));
         
         setResults(prev => {
           const updated = [...prev];
@@ -74,17 +79,14 @@ export const LogoHealthCheck = () => {
           };
           return updated;
         });
+        return isValid;
       });
 
-      await Promise.all(checkPromises);
-
-      // Show summary toast
-      const failed = initialResults.filter((_, i) => 
-        results[i]?.status === 'failed'
-      ).length;
+      const checks = await Promise.all(checkPromises);
+      const failed = checks.filter((healthy) => !healthy).length;
       
       toast({
-        title: failed === 0 ? "All logos healthy!" : `Found ${failed} corrupted logos`,
+        title: failed === 0 ? "All logos healthy!" : `Found ${failed} logos that couldn’t load`,
         description: `Checked ${logos.length} logos total`,
         variant: failed === 0 ? "default" : "destructive",
       });
@@ -109,7 +111,7 @@ export const LogoHealthCheck = () => {
     <Card className="p-6 max-w-4xl mx-auto">
       <h2 className="text-2xl font-bold mb-4">Logo Health Check</h2>
       <p className="mb-6 text-muted-foreground">
-        Check all {results.length || '101'} airline logos for corruption or loading issues.
+        Check all {results.length || 'your'} airline logos for loading issues.
       </p>
 
       <Button
@@ -140,7 +142,7 @@ export const LogoHealthCheck = () => {
             <div className="text-center">
               <XCircle className="w-8 h-8 mx-auto mb-2 text-red-600" />
               <div className="text-2xl font-bold">{failedCount}</div>
-              <div className="text-sm text-muted-foreground">Corrupted</div>
+              <div className="text-sm text-muted-foreground">Failed to load</div>
             </div>
             <div className="text-center">
               <AlertCircle className="w-8 h-8 mx-auto mb-2 text-yellow-600" />
@@ -152,7 +154,7 @@ export const LogoHealthCheck = () => {
           {/* Failed logos first */}
           {failedCount > 0 && (
             <div className="space-y-2">
-              <h3 className="font-semibold text-red-600">⚠️ Corrupted Logos ({failedCount})</h3>
+              <h3 className="font-semibold text-red-600">⚠️ Logos that couldn’t load ({failedCount})</h3>
               <div className="max-h-64 overflow-y-auto space-y-2">
                 {results
                   .filter(r => r.status === 'failed')

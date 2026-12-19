@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { LogoImage } from "@/components/LogoImage";
 import { ArrowLeft, Volume2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
@@ -11,7 +12,7 @@ import { getLogoUrl, shuffle } from "@/lib/logo";
 const Learn = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
-  const { logoItems, isLoading } = useLogoItems({ category: "airline" });
+  const { logoItems, isLoading, error, refetch } = useLogoItems({ category: "airline" });
   const { speak } = useSpeechSynthesis(true);
 
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -21,14 +22,14 @@ const Learn = () => {
   const shuffledLogos = useMemo(() => shuffle(logoItems), [logoItems]);
 
   useEffect(() => {
-    if (!isLoading && logoItems.length === 0) {
+    if (!isLoading && !error && logoItems.length === 0) {
       toast({
         title: "No logos found",
         description: "Please add some airline logos to the database.",
         variant: "destructive",
       });
     }
-  }, [isLoading, logoItems.length, toast]);
+  }, [isLoading, error, logoItems.length, toast]);
 
   const currentLogo = shuffledLogos[currentIndex];
 
@@ -71,6 +72,19 @@ const Learn = () => {
     );
   }, [shuffledLogos.length]);
 
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gradient-background flex items-center justify-center p-6">
+        <Card className="p-8 text-center space-y-4">
+          <h2 className="text-2xl font-bold">Couldn’t load logos</h2>
+          <p>Please check your connection and try again.</p>
+          <Button type="button" onClick={() => void refetch()}>Try again</Button>
+          <Button type="button" onClick={() => navigate("/")} variant="outline">Go Home</Button>
+        </Card>
+      </div>
+    );
+  }
+
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gradient-background flex items-center justify-center">
@@ -111,19 +125,7 @@ const Learn = () => {
       <div className="flex flex-col items-center justify-center max-w-2xl mx-auto w-full flex-1 overflow-y-auto">
         <Card className="w-full p-8 shadow-2xl animate-scale-up">
           <div className="bg-white rounded-3xl p-12 mb-8 shadow-inner flex items-center justify-center min-h-[300px]">
-            <img
-              key={currentLogo.id}
-              src={getLogoUrl(currentLogo)}
-              alt={currentLogo.name}
-              className="max-w-full max-h-64 object-contain"
-              loading="eager"
-              decoding="sync"
-              fetchPriority="high"
-              onError={(e) => {
-                console.error("Image failed to load:", getLogoUrl(currentLogo));
-                e.currentTarget.src = "/placeholder.svg";
-              }}
-            />
+            <LogoImage logo={currentLogo} className="max-w-full max-h-64 object-contain" />
           </div>
 
           {!isRevealed ? (

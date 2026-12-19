@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import type { LogoItem } from "@/types/logo";
@@ -9,64 +10,80 @@ interface UseLogoItemsOptions {
   preload?: boolean;
 }
 
-interface UseLogoItemsResult {
-  logoItems: LogoItem[];
-  isLoading: boolean;
-  error: Error | null;
-}
+const EMPTY_LOGOS: LogoItem[] = [];
 
 export const useLogoItems = ({
   category = "airline",
   preload = true,
-}: UseLogoItemsOptions = {}): UseLogoItemsResult => {
+}: UseLogoItemsOptions = {}) => {
   const { toast } = useToast();
-  const [logoItems, setLogoItems] = useState<LogoItem[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<Error | null>(null);
+  const { data: logoItems = EMPTY_LOGOS, isLoading, error, refetch } = useQuery({
+    queryKey: ["logo-items", category],
+    staleTime: 5 * 60 * 1000,
+    retry: 2,
+    queryFn: async ({ signal }): Promise<LogoItem[]> => {
+      const logos: LogoItem[] = [];
+      let total = Infinity;
+      while (logos.length < total) {
+        const { data, error: queryError, count } = await supabase
+          .from("logo_items")
+          .select("id,name,logo_image_url,updated_at,category,is_active,created_at", { count: "exact" })
+          .eq("is_active", true)
+          .eq("category", category)
+          .order("id")
+          .range(logos.length, logos.length + 499)
+          .abortSignal(signal);
+        if (queryError) throw queryError;
+        if (!data?.length) break;
+        logos.push(...data);
+        total = count ?? Infinity;
+      }
+      return logos;
+    },
+  });
 
   useEffect(() => {
+    if (!error) return;
+    toast({
+      title: "Error loading logos",
+      description: "Could not load airline logos. Please try again.",
+      variant: "destructive",
+    });
+  }, [error, toast]);
+
+  // Limit background requests so they don't crowd out the visible logo.
+  useEffect(() => {
+    if (!preload || !logoItems.length) return;
     let cancelled = false;
-
-    (async () => {
-      try {
-        const { data, error: queryError } = await supabase
-          .from("logo_items")
-          .select("id,name,logo_image_url,updated_at,category,is_active,created_at")
-          .eq("is_active", true)
-          .eq("category", category);
-
-        if (cancelled) return;
-        if (queryError) throw queryError;
-
-        setLogoItems(data ?? []);
-      } catch (err) {
-        if (cancelled) return;
-        const e = err instanceof Error ? err : new Error("Failed to load logos");
-        console.error("Error fetching logos:", e);
-        setError(e);
-        toast({
-          title: "Error loading logos",
-          description: "Could not load airline logos. Please try again.",
-          variant: "destructive",
+    let nextIndex = 0;
+    const pending = new Set<() => void>();
+    const worker = async () => {
+      while (!cancelled && nextIndex < logoItems.length) {
+        const item = logoItems[nextIndex++];
+        await new Promise<void>((resolve) => {
+          const img = new Image();
+          const finish = () => {
+            window.clearTimeout(timeout);
+            img.onload = null;
+            img.onerror = null;
+            pending.delete(finish);
+            resolve();
+          };
+          const timeout = window.setTimeout(finish, 15000);
+          pending.add(finish);
+          img.onload = finish;
+          img.onerror = finish;
+          img.fetchPriority = "low";
+          img.src = getLogoUrl(item);
         });
-      } finally {
-        if (!cancelled) setIsLoading(false);
       }
-    })();
-
+    };
+    for (let i = 0; i < Math.min(4, logoItems.length); i++) void worker();
     return () => {
       cancelled = true;
+      pending.forEach((finish) => finish());
     };
-  }, [category, toast]);
-
-  // Preload all images for smooth transitions
-  useEffect(() => {
-    if (!preload) return;
-    logoItems.forEach((item) => {
-      const img = new Image();
-      img.src = getLogoUrl(item);
-    });
   }, [logoItems, preload]);
 
-  return { logoItems, isLoading, error };
+  return { logoItems, isLoading, error, refetch };
 };
