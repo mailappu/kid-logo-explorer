@@ -1,0 +1,184 @@
+{
+ "customizations": [
+  {
+   "token": "--background",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--foreground",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--card",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--card-foreground",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--popover",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--popover-foreground",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--primary",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--primary-foreground",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--secondary",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--secondary-foreground",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--success",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--success-foreground",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--accent",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--accent-foreground",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--muted",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--muted-foreground",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--destructive",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--destructive-foreground",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--border",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--input",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--ring",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--radius",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--gradient-primary",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--gradient-secondary",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--gradient-success",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "--gradient-background",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "bg-gradient-primary",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "bg-gradient-secondary",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "bg-gradient-success",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "bg-gradient-background",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "color-success",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "color-success-foreground",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "animate-bounce-slow",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "animate-wiggle",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "animate-scale-up",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "animate-pop",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  }
+ ]
+}

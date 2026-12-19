@@ -10,7 +10,7 @@ interface LogoStatus {
   name: string;
   url: string;
   status: 'checking' | 'success' | 'failed';
-  error?: string;
+  error?: string | undefined;
 }
 
 export const LogoHealthCheck = () => {

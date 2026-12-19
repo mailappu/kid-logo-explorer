@@ -1,0 +1,5 @@
+{"functions": [
+  {"name": "migrate-logos", "classification": "internal-only", "signal": "called from src/components/MigrateLogos.tsx", "outcome": "migrated"},
+  {"name": "upload-generated-logos", "classification": "internal-only", "signal": "called from src/components/UploadGeneratedLogos.tsx", "outcome": "migrated"},
+  {"name": "proxy-logo", "classification": "unknown", "signal": "no internal call sites, no signature", "outcome": "left"}
+]}

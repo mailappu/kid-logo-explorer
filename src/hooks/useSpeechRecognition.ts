@@ -111,7 +111,7 @@ export const useSpeechRecognition = ({
         clearTimeout(timeoutRef.current);
         timeoutRef.current = null;
       }
-      const transcript = event.results[0][0].transcript.toLowerCase().trim();
+      const transcript = (event.results[0]?.[0]?.transcript ?? "").toLowerCase().trim();
       pendingRef.current = { transcript };
       try {
         recognition.stop();

@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { LogoImage } from "@/components/LogoImage";
 import { ArrowLeft, Mic, MicOff, Volume2, VolumeX } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import { useLogoItems } from "@/hooks/useLogoItems";

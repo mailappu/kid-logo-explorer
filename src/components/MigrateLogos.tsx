@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { supabase } from "@/integrations/supabase/client";
+import { migrateLogos } from "@/lib/migrateLogos.functions";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 
@@ -15,9 +15,7 @@ export const MigrateLogos = () => {
     setResult(null);
 
     try {
-      const { data, error } = await supabase.functions.invoke('migrate-logos');
-
-      if (error) throw error;
+      const data = await migrateLogos();
 
       setResult(data);
       toast({

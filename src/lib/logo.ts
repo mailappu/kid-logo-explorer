@@ -7,7 +7,7 @@ export const getLogoUrl = (item: Pick<LogoItem, "logo_image_url" | "updated_at">
 };
 
 export const getRandomItem = <T,>(array: readonly T[]): T =>
-  array[Math.floor(Math.random() * array.length)];
+  array[Math.floor(Math.random() * array.length)] as T;
 
 export const shuffle = <T,>(array: readonly T[]): T[] =>
   [...array].sort(() => Math.random() - 0.5);

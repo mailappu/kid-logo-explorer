@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { supabase } from "@/integrations/supabase/client";
+import { uploadGeneratedLogos } from "@/lib/uploadGeneratedLogos.functions";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 
@@ -185,7 +185,7 @@ export const UploadGeneratedLogos = () => {
       const reader = new FileReader();
       reader.onloadend = () => {
         const base64String = (reader.result as string).split(',')[1];
-        resolve(base64String);
+        resolve(base64String ?? "");
       };
       reader.onerror = reject;
       reader.readAsDataURL(blob);
@@ -206,11 +206,7 @@ export const UploadGeneratedLogos = () => {
         }))
       );
 
-      const { data, error } = await supabase.functions.invoke('upload-generated-logos', {
-        body: { logos: logosWithData }
-      });
-
-      if (error) throw error;
+      const data = await uploadGeneratedLogos({ data: { logos: logosWithData } });
 
       setResult(data);
       toast({

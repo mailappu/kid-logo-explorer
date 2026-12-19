@@ -7,7 +7,7 @@ import type { LogoItem } from "@/types/logo";
 
 interface LogoImageProps {
   logo: LogoItem;
-  className?: string;
+  className?: string | undefined;
 }
 
 // The keyed child resets retries and loading state when the logo changes.
@@ -56,7 +56,7 @@ const LoadingLogo = ({ logo, className }: LogoImageProps) => {
           className={cn(className, status === "loading" && "invisible")}
           loading="eager"
           decoding="async"
-          {...{ fetchpriority: "high" }}
+          fetchPriority="high"
           onLoad={(event) => {
             if (event.currentTarget.naturalWidth > 0) setStatus("loaded");
             else handleFailure();

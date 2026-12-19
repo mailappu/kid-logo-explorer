@@ -60,6 +60,7 @@ export const useLogoItems = ({
     const worker = async () => {
       while (!cancelled && nextIndex < logoItems.length) {
         const item = logoItems[nextIndex++];
+        if (!item) break;
         await new Promise<void>((resolve) => {
           const img = new Image();
           const finish = () => {
