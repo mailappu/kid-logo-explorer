@@ -42,7 +42,7 @@
       ]
     ],
     "android": {
-      "package": "app.p4e30269be8cd42448e17798b41f036fd",
+      "package": "com.findtheairline.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon.png"
       }
