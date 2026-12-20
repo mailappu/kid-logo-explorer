@@ -1,0 +1,36 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Find The Airline",
+        "subtitle": "Airline Logo Quiz & Learning",
+        "description": "Ever spotted a tail fin and wondered whose it was? Find The Airline turns airline logos into a playful challenge you can pick up in seconds.\n\nStart in Learn mode to get familiar with the logos at your own pace. When you feel ready, jump into the quiz and see how many you can name.\n\nThe design is bright, friendly and easy to use, with simple big buttons that make it fun for kids, plane spotters, frequent flyers and anyone curious about aviation.\n\nIf a logo does not load, tap Retry logo and carry on playing.\n\nDownload it and see how many airlines you can recognize.",
+        "keywords": [
+          "flashcards",
+          "aviation",
+          "planes",
+          "trivia",
+          "brand",
+          "flight",
+          "travel",
+          "study",
+          "memory",
+          "game",
+          "spotter",
+          "emblem"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Find The Airline",
+        "shortDescription": "Learn airline logos the fun way with a simple logo quiz and learn mode.",
+        "fullDescription": "Find The Airline is a friendly logo game for anyone who has ever looked up at a plane and wondered which carrier it belonged to. Learn airline logos the fun way, one at a time, and then put your memory to the test.\n\nThe game has two parts. Learn mode lets you browse logos at your own pace so they start to feel familiar. The quiz then challenges you to pick out the right airline, which makes it a handy way to practice and remember what you have seen.\n\nIt is built to be quick and easy. Large, clear buttons and a bright, playful look make it comfortable for kids, aviation fans, plane spotters and frequent travelers alike. A session can take just a minute, so it fits neatly into a commute, a layover or a break.\n\nIf an image does not load properly, a Retry logo option lets you try again without losing your place.\n\nThe app shows ads in a banner. A disclaimer page is available from the home screen, and it includes a way to get in touch with feedback.\n\nInstall it today and see how many carriers you can name from their logos alone."
+      }
+    }
+  }
+}
