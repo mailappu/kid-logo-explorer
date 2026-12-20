@@ -3,12 +3,15 @@ import { Card } from "@/components/ui/card";
 import { GraduationCap, Trophy } from "lucide-react";
 import { useNavigate } from "@/lib/router-compat";
 import { AppFooter } from "@/components/AppFooter";
+import { InstallAppButton } from "@/components/InstallAppButton";
 
 const Index = () => {
   const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-gradient-background p-6 flex flex-col items-center justify-start pt-12 relative">
+      <InstallAppButton className="absolute right-3 top-3" />
+
       {/* Title */}
       <header className="text-center mb-12 animate-scale-up">
         <h1 className="text-6xl font-bold text-primary mb-4 drop-shadow-lg">
