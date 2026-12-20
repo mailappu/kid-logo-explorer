@@ -47,6 +47,11 @@ export const AppFooter = ({ className }: AppFooterProps) => {
               purposes. No copyright infringement is intended.
               <br />
               <br />
+              © 2026 Pradeep. The Find The Airline app, its design and its quiz are
+              created and owned by Pradeep. All rights reserved. Airline names and
+              logos remain the property of their respective owners.
+              <br />
+              <br />
               For any feedback reach out to{" "}
               <a href="mailto:mailappu@gmail.com" className="text-primary hover:underline">
                 mailappu@gmail.com
