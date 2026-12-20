@@ -13,3 +13,5 @@
 - [ ] Paid ad-free version — waits on the Google Play product ID.
 - [x] Share with Friends on the first screen and Share My Score in the quiz, through the phone's share menu.
 - [ ] Share the Google Play link instead of the website — waits on the app's Google Play page address.
+
+- Google Play listing graphics (icon, feature graphic, 4 screenshots) are in `expo/assets/play/`; retake the screenshots when the look of the app changes.
