@@ -1,4 +1,3 @@
-import * as Linking from "expo-linking";
 import { Link, useRouter } from "expo-router";
 import { Pressable, ScrollView, View } from "react-native";
 import Animated from "react-native-reanimated";
@@ -17,7 +16,6 @@ import { shareText } from "@/lib/share";
 import { inviteMessage } from "@/lib/shareText";
 import { space } from "@/lib/theme";
 
-const PRIVACY_URL = "https://learnairlinelogos.lovable.app/privacy";
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
@@ -108,13 +106,6 @@ export default function HomeScreen() {
             <Text className="font-strong text-[15px] leading-[20px] text-muted-foreground underline">Disclaimer</Text>
           </Pressable>
         </Link>
-        <Pressable
-          accessibilityRole="link"
-          onPress={() => void Linking.openURL(PRIVACY_URL).catch(() => {})}
-          className="min-h-[44px] items-center justify-center self-center px-inset active:opacity-60"
-        >
-          <Text className="font-strong text-[15px] leading-[20px] text-muted-foreground underline">Privacy Policy</Text>
-        </Pressable>
       </Animated.View>
     </ScrollView>
   );

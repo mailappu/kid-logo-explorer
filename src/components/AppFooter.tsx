@@ -53,12 +53,15 @@ export const AppFooter = ({ className }: AppFooterProps) => {
               </a>
             </DialogDescription>
           </DialogHeader>
+          <Link
+            to="/privacy"
+            onClick={() => setOpen(false)}
+            className="self-start text-base font-medium text-primary underline hover:no-underline"
+          >
+            Privacy Policy
+          </Link>
         </DialogContent>
       </Dialog>
-
-      <Link to="/privacy" className="text-sm text-muted-foreground hover:text-foreground hover:underline">
-        Privacy Policy
-      </Link>
 
       <span className="text-sm text-muted-foreground">
         Created by{" "}
