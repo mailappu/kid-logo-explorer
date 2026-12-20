@@ -11,3 +11,5 @@
 - [x] Bottom banner ad space on every screen, set up for a children's app, showing Google's test ads.
 - [ ] Real ads in the banner — waits on the AdMob App ID and banner ad unit ID.
 - [ ] Paid ad-free version — waits on the Google Play product ID.
+- [x] Share with Friends on the first screen and Share My Score in the quiz, through the phone's share menu.
+- [ ] Share the Google Play link instead of the website — waits on the app's Google Play page address.

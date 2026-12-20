@@ -6,17 +6,21 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BigButton } from "@/components/app/BigButton";
 import { LogoPlate } from "@/components/app/LogoPlate";
 import { Text } from "@/components/ui/Text";
+import { useToast } from "@/components/ui/Toast";
 import { tick } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
 import { useLogos } from "@/lib/logos";
 import { useEntrance } from "@/lib/motion";
 import { logoOfTheDay } from "@/lib/quiz";
+import { shareText } from "@/lib/share";
+import { inviteMessage } from "@/lib/shareText";
 import { space } from "@/lib/theme";
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const enter = useEntrance("home");
+  const toast = useToast();
   const { logos, status, retry } = useLogos();
   const today = logoOfTheDay(logos);
   const failed = status === "error" || status === "unavailable";
@@ -82,6 +86,18 @@ export default function HomeScreen() {
           onPress={() => {
             tick();
             router.push("/quiz");
+          }}
+        />
+        <BigButton
+          label="Share with Friends"
+          icon="square.and.arrow.up"
+          tone="quiet"
+          onPress={() => {
+            tick();
+            void shareText(inviteMessage()).then((result) => {
+              if (result === "copied") toast.show({ message: "Link copied. Paste it to a friend.", symbol: "checkmark" });
+              if (result === "failed") toast.show({ message: "Sharing didn't work this time. Try again.", symbol: "exclamationmark.triangle" });
+            });
           }}
         />
         <Link href="/disclaimer" asChild>

@@ -24,6 +24,8 @@ import {
   pickQuizQuestion,
   type QuizQuestion,
 } from "@/lib/quiz";
+import { shareText } from "@/lib/share";
+import { scoreMessage } from "@/lib/shareText";
 import { Speech, canListen, useSpeechRecognitionEvent } from "@/lib/speech";
 import { symbolProps } from "@/lib/symbols";
 import { space, useThemeColors } from "@/lib/theme";
@@ -289,6 +291,23 @@ export default function QuizScreen() {
             );
           })}
         </View>
+
+        {answered > 0 ? (
+          <BigButton
+            label="Share My Score"
+            icon="square.and.arrow.up"
+            tone="quiet"
+            className="mt-group"
+            accessibilityLabel={`Share my score, ${score} out of ${answered}`}
+            onPress={() => {
+              tick();
+              void shareText(scoreMessage(score, answered)).then((result) => {
+                if (result === "copied") toast.show({ message: "Score copied. Paste it to a friend.", symbol: "checkmark" });
+                if (result === "failed") toast.show({ message: "Sharing didn't work this time. Try again.", symbol: "exclamationmark.triangle" });
+              });
+            }}
+          />
+        ) : null}
       </ScrollView>
 
       <View className="px-margin pb-item pt-stack" style={readable}>
