@@ -7,11 +7,7 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "p4e30269be8cd42448e17798b41f036fd",
-    "platforms": [
-      "ios",
-      "android",
-      "web"
-    ],
+    "platforms": ["ios", "android", "web"],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -46,7 +42,10 @@
       ]
     ],
     "android": {
-      "package": "app.p4e30269be8cd42448e17798b41f036fd"
+      "package": "app.p4e30269be8cd42448e17798b41f036fd",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png"
+      }
     }
   }
 }
