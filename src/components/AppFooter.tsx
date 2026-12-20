@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Info } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -54,6 +55,10 @@ export const AppFooter = ({ className }: AppFooterProps) => {
           </DialogHeader>
         </DialogContent>
       </Dialog>
+
+      <Link to="/privacy" className="text-sm text-muted-foreground hover:text-foreground hover:underline">
+        Privacy Policy
+      </Link>
 
       <span className="text-sm text-muted-foreground">
         Created by{" "}

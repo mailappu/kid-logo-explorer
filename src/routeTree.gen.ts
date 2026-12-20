@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LearnRouteImport } from './routes/learn'
 import { Route as MigrateLogosRouteImport } from './routes/migrate-logos'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as ApiPublicLogosRouteImport } from './routes/api/public/logos'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
@@ -29,6 +30,11 @@ const LearnRoute = LearnRouteImport.update({
 const MigrateLogosRoute = MigrateLogosRouteImport.update({
   id: '/migrate-logos',
   path: '/migrate-logos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QuizRoute = QuizRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/learn': typeof LearnRoute
   '/migrate-logos': typeof MigrateLogosRoute
+  '/privacy': typeof PrivacyRoute
   '/quiz': typeof QuizRoute
   '/api/public/logos': typeof ApiPublicLogosRoute
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/learn': typeof LearnRoute
   '/migrate-logos': typeof MigrateLogosRoute
+  '/privacy': typeof PrivacyRoute
   '/quiz': typeof QuizRoute
   '/api/public/logos': typeof ApiPublicLogosRoute
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/learn': typeof LearnRoute
   '/migrate-logos': typeof MigrateLogosRoute
+  '/privacy': typeof PrivacyRoute
   '/quiz': typeof QuizRoute
   '/api/public/logos': typeof ApiPublicLogosRoute
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
     | '/'
     | '/learn'
     | '/migrate-logos'
+    | '/privacy'
     | '/quiz'
     | '/api/public/logos'
     | '/api/public/version'
@@ -86,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/learn'
     | '/migrate-logos'
+    | '/privacy'
     | '/quiz'
     | '/api/public/logos'
     | '/api/public/version'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/learn'
     | '/migrate-logos'
+    | '/privacy'
     | '/quiz'
     | '/api/public/logos'
     | '/api/public/version'
@@ -103,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LearnRoute: typeof LearnRoute
   MigrateLogosRoute: typeof MigrateLogosRoute
+  PrivacyRoute: typeof PrivacyRoute
   QuizRoute: typeof QuizRoute
   ApiPublicLogosRoute: typeof ApiPublicLogosRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
@@ -129,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/migrate-logos'
       fullPath: '/migrate-logos'
       preLoaderRoute: typeof MigrateLogosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/quiz': {
@@ -159,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LearnRoute: LearnRoute,
   MigrateLogosRoute: MigrateLogosRoute,
+  PrivacyRoute: PrivacyRoute,
   QuizRoute: QuizRoute,
   ApiPublicLogosRoute: ApiPublicLogosRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
