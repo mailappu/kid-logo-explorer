@@ -94,7 +94,8 @@ function PrivacyPage() {
             The Android app shows one banner ad at the bottom of the screen, provided by Google AdMob. The website
             shows no ads. We have set the ads up for a children's audience: every ad request is marked as
             child-directed and for users under the age of consent, only non-personalised ads are requested, and ad
-            content is limited to the "G" (general audiences) rating.
+            content is limited to the "G" (general audiences) rating. The app does not ask for the device's
+            advertising ID: the Android permission needed to read it is removed from the app.
           </p>
           <p>
             To deliver ads, Google's advertising software in the app automatically collects and shares with Google the

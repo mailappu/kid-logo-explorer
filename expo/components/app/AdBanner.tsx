@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Ads, bannerUnitId } from "@/lib/ads";
+import { Ads, adRequestOptions, bannerUnitId, startAds } from "@/lib/ads";
 
 const SLOT_HEIGHT = 60;
 
@@ -13,21 +13,11 @@ export function AdBanner() {
   const unitId = bannerUnitId();
 
   useEffect(() => {
-    if (!Ads) return;
     let cancelled = false;
-    const mobileAds = Ads.default();
-    mobileAds
-      .setRequestConfiguration({
-        // A children's app: child-directed requests and only ads rated for everyone.
-        tagForChildDirectedTreatment: true,
-        tagForUnderAgeOfConsent: true,
-        maxAdContentRating: Ads.MaxAdContentRating.G,
-      })
-      .then(() => mobileAds.initialize())
-      .then(() => {
-        if (!cancelled) setReady(true);
-      })
-      .catch(() => {});
+    // The children's ad settings go in before the SDK starts; the banner asks for an ad only after that.
+    void startAds().then((ok) => {
+      if (ok && !cancelled) setReady(true);
+    });
     return () => {
       cancelled = true;
     };
@@ -40,7 +30,7 @@ export function AdBanner() {
           <Ads.BannerAd
             unitId={unitId}
             size={Ads.BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
-            requestOptions={{ requestNonPersonalizedAdsOnly: true }}
+            requestOptions={adRequestOptions}
           />
         ) : null}
       </View>
