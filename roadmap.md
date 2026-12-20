@@ -15,3 +15,6 @@
 - [ ] Share the Google Play link instead of the website — waits on the app's Google Play page address.
 
 - Google Play listing graphics (icon, feature graphic, 4 screenshots) are in `expo/assets/play/`; retake the screenshots when the look of the app changes.
+
+# Website
+- [x] Share with Friends on the home page and Share My Score in the quiz, using the phone's share menu (Chrome on Android included) and copying the message where there is none.

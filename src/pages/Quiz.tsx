@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { LogoImage } from "@/components/LogoImage";
+import { ShareButton } from "@/components/ShareButton";
+import { scoreContent } from "@/lib/share";
 import { ArrowLeft, Mic, MicOff, Volume2, VolumeX } from "lucide-react";
 import { useNavigate } from "@/lib/router-compat";
 import { cn } from "@/lib/utils";
@@ -314,6 +316,15 @@ const Quiz = () => {
           >
             Next
           </Button>
+        )}
+
+        {questionsAnswered > 0 && (
+          <ShareButton
+            label="Share My Score"
+            content={scoreContent(score, questionsAnswered)}
+            copiedMessage="Score copied. Paste it to a friend."
+            className="mt-4 md:mt-6"
+          />
         )}
       </div>
     </div>

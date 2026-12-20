@@ -4,6 +4,8 @@ import { GraduationCap, Trophy } from "lucide-react";
 import { useNavigate } from "@/lib/router-compat";
 import { AppFooter } from "@/components/AppFooter";
 import { InstallAppButton } from "@/components/InstallAppButton";
+import { ShareButton } from "@/components/ShareButton";
+import { inviteContent } from "@/lib/share";
 
 const Index = () => {
   const navigate = useNavigate();
@@ -69,7 +71,14 @@ const Index = () => {
         </Card>
       </div>
 
-      <AppFooter className="mt-12" />
+      <ShareButton
+        label="Share with Friends"
+        content={inviteContent()}
+        copiedMessage="Link copied. Paste it to a friend."
+        className="mt-8 w-full max-w-sm"
+      />
+
+      <AppFooter className="mt-8" />
     </div>
   );
 };
