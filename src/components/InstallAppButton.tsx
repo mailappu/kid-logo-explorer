@@ -16,7 +16,7 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
-type Platform = "ios" | "other";
+type Platform = "ios-safari" | "ios-other" | "other";
 
 function isStandalone(): boolean {
   const iosStandalone = (navigator as Navigator & { standalone?: boolean }).standalone === true;
@@ -27,7 +27,9 @@ function detectPlatform(): Platform {
   const ua = navigator.userAgent;
   // iPadOS reports itself as a Mac, so touch support tells them apart.
   const isIos = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  return isIos ? "ios" : "other";
+  if (!isIos) return "other";
+  // Chrome, Firefox, Edge and other browsers on iPhone name themselves; Safari does not.
+  return /CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/.test(ua) ? "ios-other" : "ios-safari";
 }
 
 export function InstallAppButton({ className }: { className?: string }) {
@@ -101,16 +103,30 @@ export function InstallAppButton({ className }: { className?: string }) {
               Add the app to your home screen and open it like any other app.
             </DialogDescription>
           </DialogHeader>
-          {platform === "ios" ? (
+          {platform === "ios-safari" ? (
             <ol className="list-decimal space-y-2 pl-5 text-base">
-              <li>Open this page in Safari.</li>
               <li>
-                Tap the <strong>Share</strong> button.
+                Tap the <strong>Share</strong> button at the bottom of Safari.
               </li>
               <li>
                 Choose <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.
               </li>
             </ol>
+          ) : platform === "ios-other" ? (
+            <>
+              <ol className="list-decimal space-y-2 pl-5 text-base">
+                <li>
+                  Tap the <strong>Share</strong> button next to the address bar.
+                </li>
+                <li>
+                  Scroll down and choose <strong>Add to Home Screen</strong>, then tap{" "}
+                  <strong>Add</strong>.
+                </li>
+              </ol>
+              <p className="text-sm text-muted-foreground">
+                Can&apos;t see that option? Open this page in Safari and do the same there.
+              </p>
+            </>
           ) : (
             <ol className="list-decimal space-y-2 pl-5 text-base">
               <li>
