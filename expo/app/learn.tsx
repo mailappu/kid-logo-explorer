@@ -43,6 +43,8 @@ export default function LearnScreen() {
 
   useEffect(() => hush, []);
 
+  const sayName = (name: string) => say(name, { rate: 0.8, pitch: 1.2 });
+
   const move = (step: number) => {
     if (!count) return;
     tick();
@@ -63,43 +65,61 @@ export default function LearnScreen() {
       >
         <LogoPlate logo={logo} height={300} label={revealed && logo ? `${logo.name} logo` : "Airline logo"} />
 
-        <View className="min-h-[96px] items-center justify-center py-item" accessibilityLiveRegion="polite">
+        {/* Same pattern as Fun with Flags: once the name shows, the two buttons give way to Hear again. */}
+        <View className="min-h-[164px] justify-center py-item">
           {revealed && logo ? (
-            <Animated.View key={logo.id} entering={ZoomIn.springify().dampingRatio(0.8).duration(400)}>
-              <Text className="text-center font-display text-[34px] leading-[42px] text-primary">{logo.name}</Text>
+            <Animated.View
+              key={logo.id}
+              entering={ZoomIn.springify().dampingRatio(0.8).duration(400)}
+              className="items-center gap-item"
+            >
+              <Text
+                accessibilityLiveRegion="polite"
+                className="text-center font-display text-[34px] leading-[42px] text-primary"
+              >
+                {logo.name}
+              </Text>
+              <BigButton
+                label="Hear again"
+                tone="accent"
+                icon="speaker.wave.2.fill"
+                className="self-stretch"
+                onPress={() => sayName(logo.name)}
+              />
             </Animated.View>
           ) : (
-            <Text className="text-center font-strong text-[22px] leading-[28px] text-muted-foreground">
-              {logo ? "Which airline is this?" : "Getting the logos ready"}
-            </Text>
+            <View className="gap-item">
+              <Text className="text-center font-strong text-[22px] leading-[28px] text-muted-foreground">
+                {logo ? "Which airline is this?" : "Getting the logos ready"}
+              </Text>
+              <View className="flex-row gap-item">
+                <BigButton
+                  label="Reveal"
+                  tone="quiet"
+                  icon="eye.fill"
+                  disabled={!logo}
+                  className="flex-1"
+                  onPress={() => {
+                    tick();
+                    setRevealed(true);
+                  }}
+                />
+                <BigButton
+                  label="Say it loud"
+                  tone="accent"
+                  icon="speaker.wave.2.fill"
+                  disabled={!logo}
+                  className="flex-1"
+                  onPress={() => {
+                    if (!logo) return;
+                    tick();
+                    setRevealed(true);
+                    sayName(logo.name);
+                  }}
+                />
+              </View>
+            </View>
           )}
-        </View>
-
-        <View className="flex-row gap-item">
-          <BigButton
-            label="Reveal"
-            tone="quiet"
-            icon="eye.fill"
-            disabled={!logo || revealed}
-            className="flex-1"
-            onPress={() => {
-              tick();
-              setRevealed(true);
-            }}
-          />
-          <BigButton
-            label="Say it loud"
-            tone="accent"
-            icon="speaker.wave.2.fill"
-            disabled={!logo}
-            className="flex-1"
-            onPress={() => {
-              if (!logo) return;
-              tick();
-              setRevealed(true);
-              say(logo.name, { rate: 0.8, pitch: 1.2 });
-            }}
-          />
         </View>
       </ScrollView>
 
